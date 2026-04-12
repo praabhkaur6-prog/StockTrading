@@ -1,14 +1,18 @@
 package com.stocktrading;
-
+ 
 import java.sql.Connection;
-import java.sql.DriverManager;
-
+ 
 public class DBConnection {
-    private static final String URL = "jdbc:sqlserver://localhost:14001;databaseName=StockTrading;encrypt=true;trustServerCertificate=true";
-    private static final String USER = "sa";
-    private static final String PASSWORD = "PH@123456789";
-
+ 
+    private static DatabaseFactory factory = DatabaseFactory.getFactory("sqlserver");
+ 
     public static Connection getConnection() throws Exception {
-        return DriverManager.getConnection(URL, USER, PASSWORD);
+        return factory.createConnection();
+    }
+ 
+    // Allow switching database type if needed
+    public static void setFactory(DatabaseFactory newFactory) {
+        factory = newFactory;
     }
 }
+ 
